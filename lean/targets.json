@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-212310-9286-TepehOneLimitedDominatingSetNPComplete",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph and let $\\ell$ be a positive integer. Put the encoding of $(G,\\ell)$ in the language $L$ exactly when there exists a set $D\\subseteq V(G)$ such that $|D|\\le \\ell$, every vertex in $V(G)\\setminus D$ has a neighbor in $D$, and $|N_G(u)\\setminus D|\\le 1$ for every $u\\in D$. Here $N_G(u)$ is the open neighborhood of $u$.\n\nIs $L$ NP-complete under polynomial-time many-one reductions? This asks whether $L$ belongs to $\\mathrm{NP}$ and whether every binary language $A$ in $\\mathrm{NP}$ has a total deterministic polynomial-time map $f$ with $x\\in A\\iff f(x)\\in L$ for every binary word $x$.",
+          "title": "Is 1-Limited Dominating Set NP-complete? Tepeh’s Problem 13",
+          "value": "This determines whether the first case of limited domination, in which each selected vertex can have at most one outside neighbor, has the same NP-completeness classification as the fixed cases k ≥ 2."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限无向简单图，$\\ell$ 为正整数。$(G,\\ell)$ 的编码属于语言 $L$，当且仅当存在集合 $D\\subseteq V(G)$，满足 $|D|\\le\\ell$，且 $V(G)\\setminus D$ 中每个顶点都与 $D$ 中某顶点相邻，而 $D$ 中每个顶点 $u$ 都满足 $|N_G(u)\\setminus D|\\le 1$。这里 $N_G(u)$ 是 $u$ 的开邻域。\n\n在多项式时间多对一归约下，$L$ 是否为 NP 完全语言？即 $L$ 是否属于 $\\mathrm{NP}$，并且对于每个属于 $\\mathrm{NP}$ 的二进制语言 $A$，是否都存在定义在所有二进制串上的确定性多项式时间映射 $f$，使得对每个二进制串 $x$ 均有 $x\\in A\\iff f(x)\\in L$？",
+          "title": "1-受限支配集判定问题是 NP 完全的吗？Tepeh 问题 13",
+          "value": "每个所选顶点至多只能有一个集合外邻居。本题询问在这一限制下，判定问题是否也具有所有固定 k ≥ 2 情形的 NP 完全性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aleksandra Tepeh"
+        ],
+        "locator": "arXiv:2606.22428v2, §5, Problem 13, printed and PDF p. 14. Previously §5, Problem 22 of v1.",
+        "path": "README.md",
+        "prior_credit": "Dragana Božović, Gordana Radić, Žana Kovijanić-Vukićević, and Aleksandra Tepeh introduced k-limited domination in the work cited as [2]. Tepeh proved NP-completeness for each fixed k ≥ 2 in Theorem 4 and posed the k = 1 decision question in Problem 22 of v1, renumbered Problem 13 in v2.",
+        "revision": "bb0a3b515a6170b316f92264ce4c26599aa76bba",
+        "sha256": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2"
+      },
+      "state": "preparing",
+      "target_digest": "d8a042ece77c16273de6094d3d02c76edbaaced08f8a2af982c72c1ab7d956bb"
+    }
+  }
 }
