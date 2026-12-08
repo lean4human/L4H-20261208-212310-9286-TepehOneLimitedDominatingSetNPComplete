@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a finite simple undirected graph and let $\\ell$ be a positive integer.",
+      "id": "graph_and_threshold",
+      "lean_fragment": "input = encodeInstance n adj thresholdTail ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a set $D\\subseteq V(G)$ such that $|D|\\le \\ell$, every vertex in $V(G)\\setminus D$ has a neighbor in $D$",
+      "id": "cardinality_and_domination",
+      "lean_fragment": "D.card ≤ threshold thresholdTail ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and $|N_G(u)\\setminus D|\\le 1$ for every $u\\in D$. Here $N_G(u)$ is the open neighborhood of $u$.",
+      "id": "one_outside_neighbor",
+      "lean_fragment": "∀ u ∈ D, ((Finset.univ.filter fun v => v ∉ D ∧ adj u v = true)).card ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $L$ NP-complete under polynomial-time many-one reductions? This asks whether $L$ belongs to $\\mathrm{NP}$ and whether every binary language $A$ in $\\mathrm{NP}$ has a total deterministic polynomial-time map $f$ with $x\\in A\\iff f(x)\\in L$ for every binary word $x$.",
+      "id": "np_completeness",
+      "lean_fragment": "inNP L ∧ ∀ A : Language, inNP A → polyManyOne A L",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb0a3b515a6170b316f92264ce4c26599aa76bba",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the size-bounded decision problem on finite simple graphs as a binary language and states NP-completeness in a finite-alphabet deterministic TM2 model.",
+      "credit": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. Božović, Radić, Kovijanić-Vukićević and Tepeh introduced k-limited domination. The affirmative written answer by vertex-cover reduction is Dragana Božović, On k-limited domination: complexity and Sierpiński graphs, arXiv:2610.01584v1, §3, Theorem 3. https://arxiv.org/html/2610.01584v1#Thmtheorem3",
+      "motivation": "Tepeh asks whether NP-completeness extends to fixed k = 1 after proving it for each fixed k ≥ 2.",
+      "statement": "Let $G$ be a finite simple undirected graph and let $\\ell$ be a positive integer. Put the encoding of $(G,\\ell)$ in the language $L$ exactly when there exists a set $D\\subseteq V(G)$ such that $|D|\\le \\ell$, every vertex in $V(G)\\setminus D$ has a neighbor in $D$, and $|N_G(u)\\setminus D|\\le 1$ for every $u\\in D$. Here $N_G(u)$ is the open neighborhood of $u$.\n\nIs $L$ NP-complete under polynomial-time many-one reductions? This asks whether $L$ belongs to $\\mathrm{NP}$ and whether every binary language $A$ in $\\mathrm{NP}$ has a total deterministic polynomial-time map $f$ with $x\\in A\\iff f(x)\\in L$ for every binary word $x$.",
+      "title": "Is 1-Limited Dominating Set NP-complete? Tepeh’s Problem 13"
+    },
+    "zh": {
+      "contribution": "目标以二进制语言表示有限简单图上的正整数阈值判定问题，并在有限字母表的确定性 TM2 模型中陈述其 NP 完全性。",
+      "credit": "原题由 Aleksandra Tepeh 提出，见 arXiv:2606.22428v1 第 5 节问题 22，v2 改为问题 13。k-受限支配由 Božović、Radić、Kovijanić-Vukićević 与 Tepeh 引入。Dragana Božović 在 arXiv:2610.01584v1 第 3 节定理 3 通过顶点覆盖归约给出肯定的书面解答。 https://arxiv.org/html/2610.01584v1#Thmtheorem3",
+      "motivation": "Tepeh 证明了每个固定 k ≥ 2 情形的 NP 完全性，并询问固定 k = 1 是否也具有这一分类。",
+      "statement": "设 $G$ 为有限无向简单图，$\\ell$ 为正整数。$(G,\\ell)$ 的编码属于语言 $L$，当且仅当存在集合 $D\\subseteq V(G)$，满足 $|D|\\le\\ell$，且 $V(G)\\setminus D$ 中每个顶点都与 $D$ 中某顶点相邻，而 $D$ 中每个顶点 $u$ 都满足 $|N_G(u)\\setminus D|\\le 1$。这里 $N_G(u)$ 是 $u$ 的开邻域。\n\n在多项式时间多对一归约下，$L$ 是否为 NP 完全语言？即 $L$ 是否属于 $\\mathrm{NP}$，并且对于每个属于 $\\mathrm{NP}$ 的二进制语言 $A$，是否都存在定义在所有二进制串上的确定性多项式时间映射 $f$，使得对每个二进制串 $x$ 均有 $x\\in A\\iff f(x)\\in L$？",
+      "title": "1-受限支配集判定问题是 NP 完全的吗？Tepeh 问题 13"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-212310-9286-TepehOneLimitedDominatingSetNPComplete",
+  "review_scope": {
+    "boundary_cases": "The matrix has exactly n² entries, the threshold is positive, and malformed words are outside the language. The graph may be empty or disconnected. The size bound includes equality.",
+    "correspondence": {
+      "conclusion": "Membership in NP and hardness under total deterministic polynomial-time many-one reductions.",
+      "correspondence": "The symmetric zero-diagonal bit matrix on Fin n describes the graph domain. The threshold and witness cardinality agree with Table 1. Both vertex clauses agree with §2. The positive proposition has the usual quantifier order for NP-completeness.",
+      "definitions": "Tepeh v2 §2 states both feasibility clauses. Table 1 in §3 supplies the size-bound decision format. The manuscript specifies the binary encoding and verifier model.",
+      "hypotheses": "Arbitrary finite simple undirected graph, positive size threshold, fixed outside-neighbor limit one.",
+      "reviewer": "site-review-jEkBchP6_U3U0arTdg22493vtDZqbLq_1V7M1xJmftE",
+      "scope": "Full fixed k = 1 complexity question for arbitrary finite simple graphs. Tepeh’s Theorem 4 covers fixed k ≥ 2. Problem 14 concerns Cartesian-product equality. The hypercube discussion concerns specific graph parameters. Problem 24 of v1 concerns grids and is answered by Theorem 10 of v2.",
+      "source_statement": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. Is 1-Limited Dominating Set NP-complete?"
+    },
+    "dependencies": "Mathlib’s finite-alphabet deterministic TM2 model as specialized in the frozen target, with polynomial bounds on every raw input.",
+    "domains": "Finite simple undirected graphs and positive integers. Verifiers and reductions act on all binary words.",
+    "nonvacuity": "One isolated vertex with threshold one is a yes instance. Two isolated vertices with threshold one form a no instance.",
+    "preparer": "site-publication-bb0a3b515a6170b316f92264ce4c26599aa76bba",
+    "reviewer": "site-review-jEkBchP6_U3U0arTdg22493vtDZqbLq_1V7M1xJmftE",
+    "source_sha256": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2",
+    "target_digest": "d8a042ece77c16273de6094d3d02c76edbaaced08f8a2af982c72c1ab7d956bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aleksandra Tepeh"
+    ],
+    "locator": "arXiv:2606.22428v2, §5, Problem 13, printed and PDF p. 14. Previously §5, Problem 22 of v1.",
+    "path": "README.md",
+    "prior_credit": "Dragana Božović, Gordana Radić, Žana Kovijanić-Vukićević, and Aleksandra Tepeh introduced k-limited domination in the work cited as [2]. Tepeh proved NP-completeness for each fixed k ≥ 2 in Theorem 4 and posed the k = 1 decision question in Problem 22 of v1, renumbered Problem 13 in v2.",
+    "revision": "bb0a3b515a6170b316f92264ce4c26599aa76bba",
+    "sha256": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2"
+  },
+  "source_digest": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2",
+  "sources": {
+    "README.md": {
+      "sha256": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.TuringMachine.Computable\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Fintype.Basic\n\nabbrev TepehProblem13.Word := List Bool\nabbrev TepehProblem13.Language := Word → Prop\n\n/-- A total polynomial-time computation on raw binary words, with finite alphabets\non every stack of the Mathlib machine. -/\ndef TepehProblem13.polyTime {Output : Type} (encode : Output → Word)\n    (f : Word → Output) : Prop :=\n  ∃ machine : Turing.TM2ComputableInPolyTime (id : Word → Word) encode f,\n    ∀ stack, Finite (machine.tm.Γ stack)\n\n/-- Encode a verifier input and its certificate as one word. -/\ndef TepehProblem13.pairWords (input witness : Word) : Word :=\n  List.replicate input.length true ++ [false] ++ input ++ witness\n\ndef TepehProblem13.inNP (L : Language) : Prop :=\n  ∃ (verify : Word → Bool) (coefficient exponent : ℕ),\n    polyTime (fun answer => [answer]) verify ∧\n      ∀ input, L input ↔\n        ∃ witness : Word, witness.length ≤ coefficient * (input.length + 1) ^ exponent ∧\n          verify (pairWords input witness) = true\n\ndef TepehProblem13.polyManyOne (A B : Language) : Prop :=\n  ∃ f : Word → Word, polyTime id f ∧ ∀ input, A input ↔ B (f input)\n\ndef TepehProblem13.npComplete (L : Language) : Prop :=\n  inNP L ∧ ∀ A : Language, inNP A → polyManyOne A L\n\n/-- The vertex count is unary, followed by the full row-major adjacency matrix\nand the positive binary threshold. `thresholdTail` follows its leading one bit. -/\ndef TepehProblem13.encodeInstance (n : ℕ) (adj : Fin n → Fin n → Bool)\n    (thresholdTail : Word) : Word :=\n  List.replicate n true ++ [false] ++\n    (List.ofFn fun i => List.ofFn fun j => adj i j).flatten ++ (true :: thresholdTail)\n\ndef TepehProblem13.threshold (tail : Word) : ℕ :=\n  tail.foldl (fun value bit => 2 * value + bit.toNat) 1\n\n/-- Symmetry and a zero diagonal certify a simple undirected graph. The two\nconditions on `D` are domination and the fixed limit of one outside neighbor. -/\ndef TepehProblem13.oneLimitedLanguage : Language := fun input =>\n  ∃ (n : ℕ) (adj : Fin n → Fin n → Bool) (thresholdTail : Word),\n    input = encodeInstance n adj thresholdTail ∧\n      (∀ i j, adj i j = adj j i) ∧ (∀ i, adj i i = false) ∧\n      ∃ D : Finset (Fin n),\n        D.card ≤ threshold thresholdTail ∧\n          (∀ v ∉ D, ∃ u ∈ D, adj v u = true) ∧\n          ∀ u ∈ D, ((Finset.univ.filter fun v => v ∉ D ∧ adj u v = true)).card ≤ 1\n\n/-- Aleksandra Tepeh, arXiv:2606.22428v2, §5 Problem 13. -/\ndef wishpool_target_prop : Prop :=\n  TepehProblem13.npComplete TepehProblem13.oneLimitedLanguage\n",
+    "state": "preparing",
+    "target_digest": "d8a042ece77c16273de6094d3d02c76edbaaced08f8a2af982c72c1ab7d956bb"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "每个所选顶点至多只能有一个集合外邻居。本题询问在这一限制下，判定问题是否也具有所有固定 k ≥ 2 情形的 NP 完全性。"
         }
       },
+      "review": {
+        "boundary_cases": "The matrix has exactly n² entries, the threshold is positive, and malformed words are outside the language. The graph may be empty or disconnected. The size bound includes equality.",
+        "correspondence": {
+          "conclusion": "Membership in NP and hardness under total deterministic polynomial-time many-one reductions.",
+          "correspondence": "The symmetric zero-diagonal bit matrix on Fin n describes the graph domain. The threshold and witness cardinality agree with Table 1. Both vertex clauses agree with §2. The positive proposition has the usual quantifier order for NP-completeness.",
+          "definitions": "Tepeh v2 §2 states both feasibility clauses. Table 1 in §3 supplies the size-bound decision format. The manuscript specifies the binary encoding and verifier model.",
+          "hypotheses": "Arbitrary finite simple undirected graph, positive size threshold, fixed outside-neighbor limit one.",
+          "reviewer": "site-review-jEkBchP6_U3U0arTdg22493vtDZqbLq_1V7M1xJmftE",
+          "scope": "Full fixed k = 1 complexity question for arbitrary finite simple graphs. Tepeh’s Theorem 4 covers fixed k ≥ 2. Problem 14 concerns Cartesian-product equality. The hypercube discussion concerns specific graph parameters. Problem 24 of v1 concerns grids and is answered by Theorem 10 of v2.",
+          "source_statement": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. Is 1-Limited Dominating Set NP-complete?"
+        },
+        "dependencies": "Mathlib’s finite-alphabet deterministic TM2 model as specialized in the frozen target, with polynomial bounds on every raw input.",
+        "domains": "Finite simple undirected graphs and positive integers. Verifiers and reductions act on all binary words.",
+        "evidence": {
+          "audit_sha256": "fcf3e1cf0c4040c610e4028675ef654c2bc31ed5b5243d3a6bab7b108948c447",
+          "owner_pull_request": 1,
+          "proposal_sha256": "44535148c85384f815ba4d670789e387eed70a27d4cd844e78cd89dbbbb8d3ab"
+        },
+        "nonvacuity": "One isolated vertex with threshold one is a yes instance. Two isolated vertices with threshold one form a no instance.",
+        "preparer": "site-publication-bb0a3b515a6170b316f92264ce4c26599aa76bba",
+        "reviewer": "site-review-jEkBchP6_U3U0arTdg22493vtDZqbLq_1V7M1xJmftE",
+        "source_sha256": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2",
+        "target_digest": "d8a042ece77c16273de6094d3d02c76edbaaced08f8a2af982c72c1ab7d956bb"
+      },
       "source": {
         "authors": [
           "Aleksandra Tepeh"
@@ -34,7 +58,7 @@
         "revision": "bb0a3b515a6170b316f92264ce4c26599aa76bba",
         "sha256": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8a042ece77c16273de6094d3d02c76edbaaced08f8a2af982c72c1ab7d956bb"
     }
   }
