@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The matrix has exactly n² entries, the threshold is positive, and malformed words are outside the language. The graph may be empty or disconnected. The size bound includes equality.",
+      "clause": "graph_and_threshold",
+      "conclusion": "All specified graph instances are representable. The header and the fixed-length matrix determine the encoding boundaries.",
+      "definitions": "Fin n is the vertex set. The unary header gives n, the full row-major bit matrix gives adjacency and the leading one starts the positive binary threshold.",
+      "dependencies": "encodeInstance, threshold and the first conjuncts of oneLimitedLanguage.",
+      "hypotheses": "Symmetry and a zero diagonal make adjacency undirected and simple.",
+      "nonvacuity": "One isolated vertex with threshold one is a yes instance. Two isolated vertices with threshold one form a no instance.",
+      "quantifiers": "Every word is tested for a representation as a finite graph with positive threshold.",
+      "scope_and_credit": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. The graph convention is in §2, and Table 1 in §3 specifies a positive threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty witness works for the empty graph. Every isolated vertex must belong to D. Size exactly equal to the threshold qualifies.",
+      "clause": "cardinality_and_domination",
+      "conclusion": "The witness has size at most the threshold and dominates every omitted vertex.",
+      "definitions": "Finset (Fin n) represents any vertex subset, D.card its cardinality, and adj v u = true the required edge.",
+      "dependencies": "oneLimitedLanguage, Finset.card and threshold.",
+      "hypotheses": "The graph and threshold are those encoded in the input. Both endpoints are tested for membership in the same D.",
+      "nonvacuity": "One isolated vertex with threshold one is a yes instance. Two isolated vertices with threshold one form a no instance.",
+      "quantifiers": "Some finite set D satisfies the bound, and each vertex outside that same D has some neighbor in it.",
+      "scope_and_credit": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. The domination definition is in §2, and the size bound is in §3, Table 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one outside neighbor are permitted. An omitted vertex may have multiple selected neighbors.",
+      "clause": "one_outside_neighbor",
+      "conclusion": "The witness is a 1-limited dominating set.",
+      "definitions": "Filtering all vertices for non-membership in D and adjacency to u gives the open neighborhood difference.",
+      "dependencies": "The last conjunct of oneLimitedLanguage, using Finset.univ.filter and card.",
+      "hypotheses": "The bound is imposed at each u in the same witness D that satisfies domination and the size bound.",
+      "nonvacuity": "The center of a three-vertex path dominates as a singleton but has two outside neighbors.",
+      "quantifiers": "Every selected vertex has at most one neighbor outside D.",
+      "scope_and_credit": "Tepeh §§1–2 cites Božović, Radić, Kovijanić-Vukićević and Tepeh for the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Verifier and reduction computation include empty and malformed raw inputs. Invalid instances can be rejected for every witness.",
+      "clause": "np_completeness",
+      "conclusion": "wishpool_target_prop states membership in NP and NP-hardness for oneLimitedLanguage.",
+      "definitions": "inNP uses a polynomial witness-length bound and the prefix-coded pairWords. polyManyOne implements an iff of membership on all binary inputs.",
+      "dependencies": "Mathlib’s finite-alphabet deterministic TM2 model as specialized in the frozen target, with polynomial bounds on every raw input.",
+      "hypotheses": "The hardness premise is inNP A. The bundled FinTM2 has finite stack index, function labels and control states. polyTime adds finiteness of every stack alphabet.",
+      "nonvacuity": "The target has genuine yes and no instances. A machine must halt with the specified output for every input word.",
+      "quantifiers": "The verifier and polynomial witness bound are uniform. Every NP language has a total reduction correct on every word.",
+      "scope_and_credit": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. The complete affirmative written result by vertex-cover reduction is Dragana Božović, On k-limited domination: complexity and Sierpiński graphs, arXiv:2610.01584v1, §3, Theorem 3. https://arxiv.org/html/2610.01584v1#Thmtheorem3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44535148c85384f815ba4d670789e387eed70a27d4cd844e78cd89dbbbb8d3ab",
+  "repository": "lean4human/L4H-20261208-212310-9286-TepehOneLimitedDominatingSetNPComplete",
+  "reviewer_operation": "site-review-jEkBchP6_U3U0arTdg22493vtDZqbLq_1V7M1xJmftE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Aleksandra Tepeh, arXiv:2606.22428v2, §5, Problem 13, p. 14, and v1, §5, Problem 22. The bilingual publication and frozen Lean file preserve the domain and size bound of Table 1, both feasibility conditions of §2 and the quantifiers of NP-completeness. The explicit vertex count and adjacency matrix admit polynomial conversions from explicit graph encodings. The complete written answer is Dragana Božović, On k-limited domination: complexity and Sierpiński graphs, arXiv:2610.01584v1, §3, Theorem 3. https://arxiv.org/html/2610.01584v1#Thmtheorem3 Full fixed k = 1 complexity question for arbitrary finite simple graphs. Tepeh’s Theorem 4 covers fixed k ≥ 2. Problem 14 concerns Cartesian-product equality. The hypercube discussion concerns specific graph parameters. Problem 24 of v1 concerns grids and is answered by Theorem 10 of v2.",
+  "source_digest": "6a3d8901fd4ee817529b11c6d3cf4bfe86209852de001a8c9635149385b22ac2",
+  "target_id": "proposition"
+}
